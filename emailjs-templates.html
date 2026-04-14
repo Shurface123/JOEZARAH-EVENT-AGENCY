@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  JOEZARAH EVENT AGENCY — EMAILJS TEMPLATES
+  ─────────────────────────────────────────────────────────────
+  HOW TO USE THESE IN YOUR EMAILJS DASHBOARD:
+  1. Go to https://www.emailjs.com → Sign In
+  2. Email Services → Add New Service → Connect your Gmail
+     (Joezarahevent@gmail.com) → Copy the Service ID
+  3. Email Templates → Create New Template:
+     – Paste Template 1 HTML (BOOKING) into the HTML editor
+     – Set Subject, To Email, From Name, Reply To as shown
+     – Save → Copy the Template ID
+  4. Repeat step 3 for Template 2 (CONTACT)
+  5. Go to Account → API Keys → Copy your Public Key
+  6. Open joezarah/index.html and replace:
+       'YOUR_PUBLIC_KEY'    with your actual public key
+       'YOUR_SERVICE_ID'    with your Gmail service ID
+       'template_booking'   with your booking template ID
+       'template_contact'   with your contact template ID
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Joezarah EmailJS Templates</title>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  TEMPLATE 1: BOOKING REQUEST                            ║
+     ║  Template ID in code:  template_booking                 ║
+     ║  Subject line:  New Booking Request – {{event_type}}    ║
+     ║  To Email:      Joezarahevent@gmail.com                 ║
+     ║  From Name:     {{from_name}}                           ║
+     ║  Reply To:      {{reply_to}}                            ║
+     ╚══════════════════════════════════════════════════════════╝
+
+  COPY EVERYTHING INSIDE <template-booking> tags into the
+  EmailJS Template HTML editor for your BOOKING template.
+-->
+
+<template id="template-booking">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>New Booking – Joezarah</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f4f4; font-family:'Arial',sans-serif; color:#222; }
+  .wrapper { max-width:620px; margin:32px auto; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); }
+  .header { background:#000; padding:32px 40px; text-align:center; }
+  .header-logo { font-size:2rem; font-weight:900; color:#FFD600; letter-spacing:6px; }
+  .header-sub { color:rgba(255,255,255,0.5); font-size:0.75rem; letter-spacing:3px; margin-top:4px; text-transform:uppercase; }
+  .banner { background:#FFD600; padding:20px 40px; text-align:center; }
+  .banner h1 { font-size:1.3rem; font-weight:800; color:#000; letter-spacing:1px; }
+  .body { padding:36px 40px; }
+  .greeting { font-size:1rem; margin-bottom:20px; color:#333; line-height:1.6; }
+  .section-title { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:3px; color:#FFD600; background:#000; display:inline-block; padding:4px 12px; border-radius:4px; margin-bottom:16px; margin-top:8px; }
+  .info-table { width:100%; border-collapse:collapse; margin-bottom:24px; }
+  .info-table tr { border-bottom:1px solid #f0f0f0; }
+  .info-table tr:last-child { border-bottom:none; }
+  .info-table td { padding:12px 8px; font-size:0.9rem; vertical-align:top; }
+  .info-table td:first-child { font-weight:700; color:#000; width:42%; padding-right:16px; }
+  .info-table td:last-child { color:#444; }
+  .services-box { background:#f9f9f9; border-left:4px solid #FFD600; padding:14px 18px; border-radius:0 8px 8px 0; margin-bottom:24px; font-size:0.9rem; color:#333; line-height:1.7; }
+  .inspiration-box { background:#fffde7; border:1px solid #FFD600; border-radius:8px; padding:16px 20px; margin-bottom:24px; font-size:0.9rem; color:#555; line-height:1.7; }
+  .inspiration-box strong { display:block; font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; color:#222; margin-bottom:6px; }
+  .cta-btn { display:block; background:#FFD600; color:#000; text-align:center; padding:14px 32px; border-radius:100px; font-weight:800; font-size:0.95rem; text-decoration:none; letter-spacing:1px; margin:8px 0 24px; }
+  .divider { height:1px; background:#f0f0f0; margin:24px 0; }
+  .footer { background:#000; padding:24px 40px; text-align:center; }
+  .footer p { color:#888; font-size:0.78rem; line-height:1.8; }
+  .footer a { color:#FFD600; text-decoration:none; }
+  .footer .social { margin-top:12px; font-size:0.78rem; color:#555; }
+  @media (max-width:480px) {
+    .body, .header, .banner, .footer { padding:24px 20px; }
+    .info-table td:first-child { width:50%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-logo">✦ JOEZARAH</div>
+    <div class="header-sub">Event Agency · Accra, Tema — Ghana</div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner">
+    <h1>📋 New Booking Request Received!</h1>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+    <p class="greeting">
+      Hello <strong>Joezarah Team</strong>,<br /><br />
+      You have received a new event booking request. Please review the details below and follow up with the client within <strong>24 hours</strong>.
+    </p>
+
+    <!-- Client Info -->
+    <div class="section-title">Client Information</div>
+    <table class="info-table">
+      <tr><td>Full Name</td><td>{{from_name}}</td></tr>
+      <tr><td>Phone Number</td><td>{{from_phone}}</td></tr>
+      <tr><td>Email Address</td><td><a href="mailto:{{from_email}}">{{from_email}}</a></td></tr>
+    </table>
+
+    <!-- Event Details -->
+    <div class="section-title">Event Details</div>
+    <table class="info-table">
+      <tr><td>Type of Event</td><td>{{event_type}}</td></tr>
+      <tr><td>Event Date</td><td>{{event_date}}</td></tr>
+      <tr><td>Setting</td><td>{{event_setting}}</td></tr>
+      <tr><td>Venue / Location</td><td>{{event_venue}}</td></tr>
+      <tr><td>Number of Guests</td><td>{{guest_count}}</td></tr>
+      <tr><td>Ushers / Waiters</td><td>{{ushers_count}}</td></tr>
+    </table>
+
+    <!-- Services Needed -->
+    <div class="section-title">Services Requested</div>
+    <div class="services-box">{{services_needed}}</div>
+
+    <!-- Inspirations -->
+    <div class="section-title">Client Inspirations / Notes</div>
+    <div class="inspiration-box">
+      <strong>What the client shared:</strong>
+      {{inspirations}}
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CTA -->
+    <p style="font-size:0.9rem;color:#555;margin-bottom:12px;">
+      <strong>Next Step:</strong> Reply to this email or call/WhatsApp the client to confirm their booking.
+    </p>
+    <a href="mailto:{{from_email}}" class="cta-btn">📧 Reply to {{from_name}}</a>
+    <a href="https://wa.me/{{from_phone}}" class="cta-btn" style="background:#25D366;color:#fff;">💬 WhatsApp Client</a>
+
+    <div class="divider"></div>
+    <p style="font-size:0.8rem;color:#999;text-align:center;">
+      This email was automatically generated from your Joezarah Event Agency website booking form.
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>
+      <strong style="color:#FFD600;">✦ JOEZARAH EVENT AGENCY</strong><br />
+      📍 Accra, Tema — Ghana<br />
+      📞 0557117379 / 0530518473<br />
+      📧 <a href="mailto:Joezarahevent@gmail.com">Joezarahevent@gmail.com</a>
+    </p>
+    <p class="social">@joezaraheventsagency on all platforms</p>
+  </div>
+
+</div>
+</body>
+</html>
+</template>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  TEMPLATE 2: CONTACT MESSAGE                            ║
+     ║  Template ID in code:  template_contact                 ║
+     ║  Subject line:  New Message – {{event_type}} | {{from_name}} ║
+     ║  To Email:      Joezarahevent@gmail.com                 ║
+     ║  From Name:     {{from_name}}                           ║
+     ║  Reply To:      {{reply_to}}                            ║
+     ╚══════════════════════════════════════════════════════════╝
+
+  COPY EVERYTHING INSIDE <template-contact> tags into the
+  EmailJS Template HTML editor for your CONTACT template.
+-->
+
+<template id="template-contact">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>New Message – Joezarah</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f4f4; font-family:'Arial',sans-serif; color:#222; }
+  .wrapper { max-width:600px; margin:32px auto; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); }
+  .header { background:#000; padding:28px 36px; text-align:center; }
+  .header-logo { font-size:1.8rem; font-weight:900; color:#FFD600; letter-spacing:6px; }
+  .header-sub { color:rgba(255,255,255,0.4); font-size:0.7rem; letter-spacing:3px; margin-top:4px; text-transform:uppercase; }
+  .banner { background:#FFD600; padding:16px 36px; text-align:center; }
+  .banner h1 { font-size:1.15rem; font-weight:800; color:#000; }
+  .body { padding:32px 36px; }
+  .label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:#999; margin-bottom:4px; }
+  .value { font-size:0.95rem; color:#222; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #f0f0f0; line-height:1.6; }
+  .value a { color:#000; font-weight:700; }
+  .msg-box { background:#fffde7; border:1px solid #FFD600; border-radius:8px; padding:20px 24px; margin:20px 0; font-size:0.95rem; color:#333; line-height:1.8; white-space:pre-wrap; }
+  .msg-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:#999; margin-bottom:10px; }
+  .event-badge { display:inline-block; background:#FFD600; color:#000; font-size:0.75rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:6px 16px; border-radius:100px; margin-bottom:20px; }
+  .cta-btn { display:block; background:#000; color:#FFD600; text-align:center; padding:14px 28px; border-radius:100px; font-weight:800; font-size:0.9rem; text-decoration:none; letter-spacing:1px; margin-top:20px; }
+  .footer { background:#000; padding:20px 36px; text-align:center; }
+  .footer p { color:#666; font-size:0.76rem; line-height:1.8; }
+  .footer a { color:#FFD600; }
+  @media (max-width:480px) {
+    .body, .header, .banner, .footer { padding:20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-logo">✦ JOEZARAH</div>
+    <div class="header-sub">Event Agency · Accra, Tema — Ghana</div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner">
+    <h1>💬 New Contact Message</h1>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+    <p style="font-size:0.9rem;color:#555;margin-bottom:24px;line-height:1.6;">
+      Someone reached out through the <strong>contact form</strong> on the Joezarah website. Here are their details:
+    </p>
+
+    <span class="event-badge">{{event_type}}</span>
+
+    <div class="label">Full Name</div>
+    <div class="value"><strong>{{from_name}}</strong></div>
+
+    <div class="label">Email Address</div>
+    <div class="value"><a href="mailto:{{from_email}}">{{from_email}}</a></div>
+
+    <div class="label">Event Type</div>
+    <div class="value">{{event_type}}</div>
+
+    <div class="msg-label">Their Message</div>
+    <div class="msg-box">{{message}}</div>
+
+    <a href="mailto:{{from_email}}" class="cta-btn">📧 Reply to {{from_name}}</a>
+
+    <p style="font-size:0.78rem;color:#aaa;text-align:center;margin-top:20px;">
+      Auto-generated from the Joezarah website contact form.
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>
+      <strong style="color:#FFD600;">✦ JOEZARAH EVENT AGENCY</strong><br />
+      📍 Accra, Tema — Ghana &nbsp;|&nbsp; 📞 0557117379<br />
+      📧 <a href="mailto:Joezarahevent@gmail.com">Joezarahevent@gmail.com</a>
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
+</template>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SETUP CHECKLIST
+     ══════════════════════════════════════════════════════════
+  □ 1. Create account at emailjs.com
+  □ 2. Add Gmail service using Joezarahevent@gmail.com
+        → Record your Service ID (e.g. service_abc123)
+  □ 3. Create BOOKING template:
+        – Paste the <template-booking> HTML above
+        – Subject: New Booking Request – {{event_type}}
+        – To Email: Joezarahevent@gmail.com
+        – From Name: {{from_name}}
+        – Reply To: {{reply_to}}
+        → Record Template ID (e.g. template_booking_xyz)
+  □ 4. Create CONTACT template:
+        – Paste the <template-contact> HTML above
+        – Subject: New Message – {{event_type}} | {{from_name}}
+        – To Email: Joezarahevent@gmail.com
+        – From Name: {{from_name}}
+        – Reply To: {{reply_to}}
+        → Record Template ID (e.g. template_contact_abc)
+  □ 5. Account → API Keys → Copy Public Key
+  □ 6. In index.html, find the EMAILJS CONFIG block and fill in:
+        publicKey:            'YOUR_ACTUAL_PUBLIC_KEY'
+        EMAILJS_SERVICE_ID:   'service_abc123'
+        EMAILJS_BOOKING_TID:  'template_booking_xyz'
+        EMAILJS_CONTACT_TID:  'template_contact_abc'
+  □ 7. Test both forms — check inbox at Joezarahevent@gmail.com
+  ══════════════════════════════════════════════════════════ -->
+
+</body>
+</html>

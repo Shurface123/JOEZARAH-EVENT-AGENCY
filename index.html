@@ -1110,18 +1110,17 @@
   <!-- EmailJS SDK — replace YOUR_PUBLIC_KEY with your actual key from emailjs.com -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script type="text/javascript">
-    // ── EMAILJS CONFIG ──────────────────────────────────────────────
-    // 1. Sign up at https://www.emailjs.com
-    // 2. Create a Service (Gmail) → copy your Service ID below
-    // 3. Create two Email Templates (see emailjs-templates.html for the HTML)
-    //    → one for bookings, one for contact messages
-    // 4. Copy your Public Key from Account → API Keys
+    // ── EMAILJS CONFIG ─────────────────────────────────────────────────────
+    // FIX: Variables are assigned to window.* so main.js can read them
+    // correctly across script tags. Using 'const' was the bug — const is
+    // block-scoped and never attaches to window, so main.js got 'undefined'.
+    // ───────────────────────────────────────────────────────────────────────
     emailjs.init({
-      publicKey: 'KqH-0i9j1T1oN-r_E',   // ← replace this
+      publicKey: 'KqH-0i9j1T1oN-r_E',
     });
-    const EMAILJS_SERVICE_ID = 'service_bhcb8xr';    // ← replace this
-    const EMAILJS_BOOKING_TID = 'template_il18hqr';   // ← replace with your booking template ID
-    const EMAILJS_CONTACT_TID = 'template_5q49on4';   // ← replace with your contact template ID
+    window.EMAILJS_SERVICE_ID  = 'service_bhcb8xr';
+    window.EMAILJS_BOOKING_TID = 'template_il18hqr';
+    window.EMAILJS_CONTACT_TID = 'template_5q49on4';
   </script>
   <script src="js/main.js"></script>
 </body>

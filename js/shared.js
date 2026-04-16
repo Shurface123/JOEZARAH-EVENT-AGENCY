@@ -345,11 +345,10 @@ function initChatbot() {
   if (!fab || !win) return;
   let isOpen = false;
 
-  /* ── Extended Knowledge Base (Phase 2) ── */
+  /* ── Extended Knowledge Base (Phase 2 & 3 Enhanced) ── */
   const KB = {
-    /* — Existing intents (preserved exactly) — */
-    greet:          ['hello','hi','hey','good morning','good afternoon','good evening','sup','howdy','yo','what\'s up','whats up','greetings'],
-    services:       ['service','services','what do you do','what you offer','offer','what can you do','help me with','can you do'],
+    greet:          ['hello','hi','hey','good morning','good afternoon','good evening','sup','howdy','yo','what\'s up','whats up','greetings','there'],
+    services:       ['service','services','what do you do','what you offer','offer','what can you do','help me with','can you do','what are your services','what is your service'],
     wedding:        ['wedding','weddings','bride','groom','ceremony','reception','marriage','bridal','nuptials','vow'],
     corporate:      ['corporate','conference','product launch','award','gala','business event','annual dinner','networking','summit','seminar'],
     concert:        ['concert','show','music event','stage','performance','live show','festival','artist','ticketed'],
@@ -363,7 +362,6 @@ function initChatbot() {
     about:          ['about','who are you','company','team','history','founded','since','background','the agency','tell me about'],
     testimonials:   ['review','testimonial','feedback','client','rating','what people say','satisfied','happy customers'],
     hours:          ['hours','open','working hours','available','when are you','time','open on weekends','do you work on sundays'],
-    /* — NEW intents (Phase 2) — */
     graduation:     ['graduation','graduate','grad party','convocation','degree','university','school','passing out'],
     product_launch: ['product launch','launch event','brand launch','new product','unveil','press launch','unveiling'],
     award_night:    ['award night','awards','recognition','honour','prize','gala night','ceremony night'],
@@ -379,44 +377,49 @@ function initChatbot() {
   };
 
   const matchIntent = msg => {
-    const m = msg.toLowerCase();
+    const m = msg.toLowerCase().replace(/[.,!?]/g, ' '); // Clean punctuation
     for (const [intent, keys] of Object.entries(KB)) {
-      if (keys.some(k => m.includes(k))) return intent;
+      if (keys.some(k => {
+        // use regex word boundary to prevent partial matches if possible, or simple includes for multi-words
+        if (k.includes(' ')) return m.includes(k);
+        const regex = new RegExp('\\b' + k + '\\b', 'i');
+        return regex.test(m);
+      })) {
+        return intent;
+      }
     }
     return 'fallback';
   };
 
   const responses = {
-    /* — Existing responses (preserved exactly) — */
-    greet:          "Hey there! 👋 Welcome to **Joezarah Event Agency**! I'm **Lovelace**, your personal event planning guide. What are you looking to plan today?",
-    services:       "We cover everything event-related! 🌟\n\n• 💍 **Weddings** – ceremony & reception\n• 💼 **Corporate Events** – conferences, award nights, launches\n• 🎵 **Concerts & Shows** – full production\n• 🎂 **Birthdays & Parties** – milestone celebrations\n• 🕊️ **Funerals & Memorials** – dignified farewells\n• 👶 **Baby Showers** – joyful new life events\n\nWe also provide food stations, buffets, waiters, ushers & local bar stations. Which interests you?",
-    wedding:        "💍 Our wedding service is legendary! Venue decoration, catering, timeline, vendors, and full day-of coordination. We've delivered 200+ flawless weddings. Want to start planning yours?",
-    corporate:      "💼 Conferences, product launches, award nights — world-class execution every time. Ready for a quote?",
-    concert:        "🎵 Full concert production — stages, lighting, sound, crowd management, artist logistics. Let's talk details!",
-    birthday:       "🎂 We make birthdays unforgettable! Themed decor, entertainment, catering — all sorted. What milestone are you celebrating?",
-    funeral:        "🕊️ We handle funeral and memorial events with utmost dignity and care. Let us take every detail off your hands.",
-    baby:           "👶 Baby showers at Joezarah are beautiful and stress-free for the mum-to-be! Decor, catering, games — we've got it.",
-    book:           "📅 Booking is easy! Click **'Book Now'** anywhere on the site, or just say **'open booking'** and I'll open the form right now!",
-    price:          "💰 Pricing depends on event type, guest count, venue, and scope. We work with all budgets — from intimate to grand scale. Want me to open the booking form for a **free consultation**?",
-    contact:        "📞 Here's how to reach us:\n\n📍 **Location:** Accra, Tema — Ghana\n📱 **Phone:** 0557117379 / 0530518473\n💬 **WhatsApp:** 0557117379\n📧 **Email:** Joezarahevent@gmail.com\n📲 **Social:** @joezarah_events\n\nOr use the **Contact** page to send a message!",
-    gallery:        "📸 73 pieces of proof — 42 photos and 31 videos from real Joezarah events! Head to our **Gallery** page to see everything, or say **'see gallery'** and I'll take you there.",
-    about:          "✨ **Joezarah Event Agency** — based in Accra, Tema, Ghana. Founded in 2012, we've delivered 500+ events with 98% client satisfaction. Passionate, professional, and always on time.",
-    testimonials:   "⭐⭐⭐⭐⭐ Our clients are our biggest fans! Visit the **Reviews** section on our home page to read real testimonials from real clients.",
-    hours:          "🕐 We're open **Monday through Sunday, all day**. No days off when events need planning! Reach us anytime at **0557117379** or **Joezarahevent@gmail.com**.",
-    /* — New responses (Phase 2) — */
-    graduation:     "🎓 Congratulations are in order! We plan spectacular graduation parties and convocation celebrations — decor, catering, photography, entertainment and more. Let's make that milestone truly memorable! Want to **book a free consultation**?",
-    product_launch: "🚀 A product launch done right can change everything! We handle stage design, tech setup, media coverage support, guest management, and the full brand experience. Let's make your launch unforgettable — **say 'open booking'** to get started!",
-    award_night:    "🏆 Award nights are our specialty! Red carpet setups, grand stage design, sound, MC coordination, trophies, and premium catering — we handle every detail to make your honorees feel like superstars.",
-    outdoor:        "🌿 We absolutely love outdoor events! Garden parties, beach setups, open-air concerts, rooftop soirées — we provide tents, flooring, lighting, power, and everything to make nature your perfect venue.",
-    decoration:     "🎨 Our decoration team is second to none! Think stunning floral arrangements, thematic backdrops, table settings, balloon art, fabric draping, and custom lighting. Every detail aligned with your vision. Want to discuss a theme?",
-    catering:       "🍽️ We offer full catering packages — buffet food, food stations, cocktail bars, local bar stations, professional waiters, and trained ushers. Just tell us your guest count and preferred menu style, and we'll tailor the perfect package!",
-    process:        "✅ Here's how working with Joezarah works:\n\n1️⃣ **Consult** – Reach out & share your vision\n2️⃣ **Quote** – We send a tailored proposal & pricing\n3️⃣ **Plan** – We design every detail together\n4️⃣ **Execute** – Our team handles everything on the day\n5️⃣ **Deliver** – You enjoy; we make it legendary! 🌟\n\nReady to begin? Click **Book Now** or say **'open booking'**!",
-    team:           "👥 Joezarah is powered by a passionate team of event planners, experienced designers, skilled caterers, coordinators, and logistics experts who live and breathe events. Every project gets our full dedication and heart! 💛",
-    social:         "📲 Connect with us on social media!\n\n📸 **Instagram:** @joezarah_events\n👍 **Facebook:** @joezarah_events\n🎵 **TikTok:** @joezarah_events\n\nTag us after your event — we love sharing the magic! 💛",
-    location:       "📍 We're headquartered in **Accra, Tema — Ghana**, and we operate across **Africa**. Whether your event is local or cross-border, we bring the same world-class execution to every stage.",
-    thanks:         "You're so welcome! 😊 That's exactly what we're here for. Is there anything else I can help you with — planning details, pricing, or booking? Just ask!",
-    bye:            "Goodbye for now! 👋 It was a pleasure chatting with you. Whenever you're ready to plan your next event, **Joezarah** will be right here. Have a wonderful day! 💛",
-    fallback:       "That's a great question! 😊 I'm **Lovelace**, Joezarah's AI assistant. For more help:\n• Browse the pages using the navigation\n• Use the **Contact** page\n• Call: **0557117379 / 0530518473**\n• WhatsApp: **0557117379**\n\nIs there a specific service I can tell you about?",
+    greet:          "Hey there! 👋 Welcome to **Joezarah Event Agency**! I'm **Lovelace**, your personal AI assistant. How can I help you make your next event legendary?",
+    services:       "We arrange EVERYTHING you need for a stunning event! 🌟\n\n🔹 **Weddings** – Ceremonies & Receptions\n🔹 **Corporate Events** – Conferences, Launches, Galas\n🔹 **Concerts & Shows** – Full Stage & Sound Production\n🔹 **Birthdays & Parties** – Milestone Celebrations\n🔹 **Funerals & Memorials** – Dignified Farewells\n🔹 **Baby Showers** – Beautiful new life events\n\nWe also supply **Catering (Buffet/Food Stations)**, **Waiters/Ushers**, **Decor**, and **Local Bars**.\n\nWhich service are you looking for?",
+    wedding:        "💍 Our wedding planning is legendary! We manage venue decor, catering, vendor coordination, and day-of execution. Want me to open the booking form to get a quote?",
+    corporate:      "💼 Corporate Events (Conferences, Launches, Award Nights) receive our world-class execution. We create a professional and memorable atmosphere for your brand. Need a quote?",
+    concert:        "🎵 Full concert production! Stages, lighting, sound engineering, artist management, and crowd control. Let's make your show a hit!",
+    birthday:       "🎂 We absolutely love Birthdays & Parties! Themed decor, fun entertainment, great food — all tailored to your age and style. What milestone are you celebrating?",
+    funeral:        "🕊️ We handle Funeral and Memorial events with the utmost dignity, compassion, and care, handling all logistics so you can focus on family.",
+    baby:           "👶 Baby showers at Joezarah are beautiful, colourful, and completely stress-free for the mum-to-be! Theme ideas, games, catering — we've got it.",
+    book:           "📅 Let's get you booked! Click **'Book Now'** anywhere on the site, or simply type **'open booking'** right here and I'll jump straight to the form!",
+    price:          "💰 Our pricing is flexible based on event type, guest count, and the specific services you need. We accommodate from intimate gatherings to grand-scale events. Type **'open booking'** to get a free consultation and quote!",
+    contact:        "📞 Here's how to reach us directly:\n\n📍 **Location:** Accra, Tema — Ghana\n📱 **Phone:** 0557117379 / 0530518473\n💬 **WhatsApp:** 0557117379\n📧 **Email:** Joezarahevent@gmail.com\n\nOr click the **Contact** page in our menu!",
+    gallery:        "📸 See the proof for yourself! We have 73 pieces of evidence. Go to our **Gallery** page or just say **'see gallery'** and I'll take you there.",
+    about:          "✨ **Joezarah Event Agency** is a premium event company based in Accra & Tema, Ghana. Since 2012, we've delivered 500+ legendary events with a 98% client satisfaction rate. We don't just plan events; we create masterpieces.",
+    testimonials:   "⭐⭐⭐⭐⭐ Our clients are our biggest fans! 85% of our clients come back to us for their next event. Head over to our **Reviews** page to read exactly what they say.",
+    hours:          "🕐 We operate **Monday through Sunday, all day**. Events never sleep, and neither do we! Reach out at any time on **0557117379**.",
+    graduation:     "🎓 We throw spectacular Graduation Parties! Decor, massive catering options, photography... you name it. Ready for a quote? Just say **'open booking'**.",
+    product_launch: "🚀 We excel at Product Launches! Branding, staging, media setups, and managing VIP guests. Say **'open booking'** and let's structure your big reveal.",
+    award_night:    "🏆 Award nights and Galas get our red-carpet treatment! Custom staging, trophies, lighting, MC coordination, and top-tier catering.",
+    outdoor:        "🌿 Outdoor events are incredible when done right! Tents, canopies, structural lighting, flooring, and climate control — we supply everything to turn nature into your perfect venue.",
+    decoration:     "🎨 Our decor and styling are unmatched! Lighting, draping, centerpieces, floral arrangements, backdrop designs — tailored to match whatever theme you envision.",
+    catering:       "🍽️ Yes! We offer comprehensive food and beverage services: full buffets, specialized food stations, local bar stations, and trained waiters/ushers.",
+    process:        "✅ Our Process:\n1️⃣ **Consultation** (Share your vision)\n2️⃣ **Proposal & Quote** (We plan the budget & concept)\n3️⃣ **Execution** (We set up and coordinate)\n4️⃣ **Legendary Event** (You enjoy!)",
+    team:           "👥 Our team is a powerhouse of professional event planners, visionary designers, and logistics experts who tackle every challenge with passion. We love what we do!",
+    social:         "📲 Join us online!\n📸 **Instagram:** @joezarah_events\n👍 **Facebook:** @joezarah_events\n🎵 **TikTok:** @joezarah_events\nDon't forget to tag us!",
+    location:       "📍 We're based in **Accra & Tema (Ghana)** but have the logistics power to operate across **Africa**! Our reach knows no bounds.",
+    thanks:         "You're very welcome! 😊 Keep asking if you need anything else or say **'open booking'** to schedule an appointment with us.",
+    bye:            "Goodbye! 👋 Have a wonderful day. Remember, when you're ready to make legends, Joezarah Event Agency is here for you.",
+    fallback:       "I'm sorry, I didn't quite catch that. 😊 I'm **Lovelace**, Joezarah's AI assistant.\n\nYou can ask me things like:\n• 'What are your services?'\n• 'How much does it cost?'\n• 'How do I book?'\n• 'Where are you located?'\n\nOr say **'open booking'** to fill a form!"
   };
 
   const getResponse = msg => responses[matchIntent(msg)] || responses.fallback;

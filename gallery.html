@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Joezarah Event Agency Gallery — 42 photos and 31 videos from real events. Browse weddings, corporate events, concerts, birthdays and more." />
+  <meta name="keywords" content="joezarah gallery, event photos ghana, event videos accra, wedding photos ghana" />
+  <title>Gallery | JOEZARAH EVENT AGENCY</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>(function () { var t = localStorage.getItem('jz-theme') || 'dark'; document.documentElement.setAttribute('data-theme', t); })();</script>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <!-- <div id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">JOEZARAH AGENCY</div>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+      <div class="preloader-text">Loading the Gallery...</div>
+    </div>
+  </div> -->
+
+  <!-- CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span> JOEZARAH AGENCY</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link" data-page="home">HOME</a></li>
+        <li><a href="about.html" class="nav-link" data-page="about">ABOUT</a></li>
+        <li><a href="service.html" class="nav-link" data-page="services">SERVICES</a></li>
+        <li><a href="gallery.html" class="nav-link" data-page="gallery">GALLERY</a></li>
+        <li><a href="review.html" class="nav-link" data-page="reviews">REVIEWS</a></li>
+        <li><a href="contact.html" class="nav-link" data-page="contact">CONTACT</a></li>
+        <li><a href="#" class="nav-cta" id="openBooking">BOOK NOW</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="Switch to Light Mode" aria-label="Toggle theme"><i
+          class="fas fa-sun"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+      <div class="drawer-logo">✦ JOEZARAH AGENCY</div>
+      <ul class="drawer-links">
+        <li><a href="index.html" class="drawer-link">HOME</a></li>
+        <li><a href="about.html" class="drawer-link">ABOUT</a></li>
+        <li><a href="service.html" class="drawer-link">SERVICES</a></li>
+        <li><a href="gallery.html" class="drawer-link">GALLERY</a></li>
+        <li><a href="review.html" class="drawer-link">REVIEWS</a></li>
+        <li><a href="contact.html" class="drawer-link">CONTACT</a></li>
+      </ul>
+      <a href="#" class="drawer-cta" id="openBookingMobile">BOOK YOUR EVENT</a>
+      <div class="drawer-socials">
+        <a href="https://www.instagram.com/@joezarah_events" class="social-link" aria-label="Instagram"><i
+            class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/joezarah_events" class="social-link" aria-label="Facebook"><i
+            class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/233557117379" class="social-link" aria-label="WhatsApp"><i
+            class="fab fa-whatsapp"></i></a>
+        <a href="https://www.tiktok.com/@joezarah_events" class="social-link" aria-label="TikTok"><i
+            class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-tag" data-aos="fade-down">Our Work</div>
+    <h1 data-aos="fade-up" data-aos-delay="100">The Evidence <em>Speaks Itself</em></h1>
+    <p data-aos="fade-up" data-aos-delay="200">73 snapshots of magic — 42 photos &amp; 31 videos from real Joezarah
+      events across Ghana and Africa.</p>
+    <div class="page-hero-actions" data-aos="fade-up" data-aos-delay="300">
+      <a href="#" class="btn-primary" id="openBookingHero">Book Your Event <i class="fas fa-arrow-right"></i></a>
+      <a href="contact.html" class="btn-ghost"><i class="fas fa-envelope"></i> Contact Us</a>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section id="gallery" class="gallery section-padding">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag">73 Assets</div>
+        <h2 class="section-title">42 Photos &amp; <em>31 Videos</em></h2>
+        <p class="section-subtitle">Filter by type to browse photos or videos. Click any item to view it full screen.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="gallery-tabs" data-aos="fade-up" data-aos-delay="100">
+        <button class="tab-btn active" data-filter="all">All (73)</button>
+        <button class="tab-btn" data-filter="photo">Photos (42)</button>
+        <button class="tab-btn" data-filter="video">Videos (31)</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- ── PHOTOS (event-01 to event-42) ── -->
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-01.jpeg" alt="Event Photo 1"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 1</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-02.jpeg" alt="Event Photo 2"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 2</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-03.jpeg" alt="Event Photo 3"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 3</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-04.jpeg" alt="Event Photo 4"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 4</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-05.jpeg" alt="Event Photo 5"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 5</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-06.jpeg" alt="Event Photo 6"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 6</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-07.jpeg" alt="Event Photo 7"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 7</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-08.jpeg" alt="Event Photo 8"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 8</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-09.jpeg" alt="Event Photo 9"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 9</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-10.jpeg" alt="Event Photo 10"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 10</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-11.jpeg" alt="Event Photo 11"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 11</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-12.jpeg" alt="Event Photo 12"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 12</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-13.jpeg" alt="Event Photo 13"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 13</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-14.jpeg" alt="Event Photo 14"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 14</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-15.jpeg" alt="Event Photo 15"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 15</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-16.jpeg" alt="Event Photo 16"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 16</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-17.jpeg" alt="Event Photo 17"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 17</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-18.jpeg" alt="Event Photo 18"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 18</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-19.jpeg" alt="Event Photo 19"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 19</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-20.jpeg" alt="Event Photo 20"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 20</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-21.jpeg" alt="Event Photo 21"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 21</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-22.jpeg" alt="Event Photo 22"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 22</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-23.jpeg" alt="Event Photo 23"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 23</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-24.jpeg" alt="Event Photo 24"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 24</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-25.jpeg" alt="Event Photo 25"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 25</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-26.jpeg" alt="Event Photo 26"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 26</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-27.jpeg" alt="Event Photo 27"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 27</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-28.jpeg" alt="Event Photo 28"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 28</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-29.jpeg" alt="Event Photo 29"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 29</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-30.jpeg" alt="Event Photo 30"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 30</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-31.jpeg" alt="Event Photo 31"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 31</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-32.jpeg" alt="Event Photo 32"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 32</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-33.jpeg" alt="Event Photo 33"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 33</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-34.jpeg" alt="Event Photo 34"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 34</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-35.jpeg" alt="Event Photo 35"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 35</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-36.jpeg" alt="Event Photo 36"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 36</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-37.jpeg" alt="Event Photo 37"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 37</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-38.jpeg" alt="Event Photo 38"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 38</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-39.jpeg" alt="Event Photo 39"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 39</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-40.jpeg" alt="Event Photo 40"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 40</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-41.jpeg" alt="Event Photo 41"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 41</span></div>
+        </div>
+        <div class="gallery-item photo" data-aos="zoom-in"><img src="assets/images/event-42.jpeg" alt="Event Photo 42"
+            loading="lazy" onerror="this.src=''" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>View</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-image"></i><span>Photo 42</span></div>
+        </div>
+
+        <!-- ── VIDEOS (event-01 to event-31) ── -->
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-01.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 1</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-02.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 2</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-03.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 3</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-04.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 4</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-05.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 5</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-06.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 6</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-07.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 7</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-08.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 8</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-09.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 9</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-10.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 10</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-11.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 11</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-12.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 12</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-13.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 13</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-14.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 14</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-15.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 15</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-16.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 16</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-17.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 17</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-18.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 18</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-19.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 19</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-20.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 20</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-21.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 21</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-22.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 22</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-23.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 23</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-24.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 24</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-25.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 25</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-26.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 26</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-27.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 27</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-28.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 28</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-29.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 29</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-30.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 30</span></div>
+        </div>
+        <div class="gallery-item video" data-aos="zoom-in"><video src="assets/videos/event-31.mp4" muted loop
+            playsinline preload="metadata"></video>
+          <div class="gallery-overlay"><i class="fas fa-play"></i><span>Play</span></div>
+          <div class="gallery-placeholder"><i class="fas fa-video"></i><span>Video 31</span></div>
+        </div>
+
+      </div><!-- /.gallery-grid -->
+
+      <!-- Lightbox -->
+      <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+        <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+        <div class="lightbox-content" id="lightboxContent"></div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="cta-band-inner" data-aos="zoom-in">
+      <h2>Like What You See? <em>Let's Create Yours.</em></h2>
+      <p>Every photo and video above was once just a vision. Let's turn yours into a masterpiece.</p>
+      <a href="#" class="btn-primary large" id="openBookingCTA">Start Planning Today <i
+          class="fas fa-calendar-check"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">✦ JOEZARAH AGENCY</div>
+            <p>Ghana's premium event agency — turning visions into legends since 2012.</p>
+            <div class="footer-socials">
+              <a href="https://instagram.com/@joezarah_events" class="social-link" aria-label="Instagram"><i
+                  class="fab fa-instagram"></i></a>
+              <a href="https://www.facebook.com/@joezarah_events" class="social-link" aria-label="Facebook"><i
+                  class="fab fa-facebook-f"></i></a>
+              <a href="https://wa.me/233557117379" class="social-link" aria-label="WhatsApp"><i
+                  class="fab fa-whatsapp"></i></a>
+              <a href="https://www.tiktok.com/@joezarah_events" class="social-link" aria-label="TikTok"><i
+                  class="fab fa-tiktok"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="service.html">Services</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="review.html">Reviews</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="service.html">Weddings</a></li>
+              <li><a href="service.html">Corporate Events</a></li>
+              <li><a href="service.html">Concerts &amp; Shows</a></li>
+              <li><a href="service.html">Birthdays &amp; Parties</a></li>
+              <li><a href="service.html">Funeral &amp; Memorial</a></li>
+              <li><a href="service.html">Baby Showers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><i class="fas fa-map-marker-alt"></i> Accra, Tema — Ghana</li>
+              <li><i class="fas fa-phone"></i> 0557117379 / 0530518473</li>
+              <li><i class="fas fa-envelope"></i> Joezarahevent@gmail.com</li>
+              <li><i class="fab fa-whatsapp"></i> 0557117379</li>
+              <li><i class="fas fa-clock"></i> Mon – Sun, All Day</li>
+            </ul><a href="#" class="btn-primary sm mt-1" id="openBookingFooter">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p style="text-align:center;">&copy; 2026 Joezarah Event Agency. All rights reserved.</p>
+        <p class="footer-credit" style="text-align:center;justify-content:center;">Designed with <span
+            class="heart">❤️</span> by <strong>Lovelace John Kwaku Baidoo</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="bookingOverlay">
+    <div class="modal-card" id="bookingModal">
+      <button class="modal-close" id="closeBooking"><i class="fas fa-times"></i></button>
+      <div class="modal-header">
+        <div class="modal-logo">✦ JOEZARAH AGENCY</div>
+        <h2>Book Your <em>Event</em></h2>
+        <p>Thank you for contacting the Joezarah agency! Please let us know how we can help you.</p>
+      </div>
+      <form id="bookingForm" novalidate>
+        <p class="bf-section-label">Kindly provide us with the following information about your incoming event.</p>
+        <div class="form-group">
+          <label>Services Needed</label>
+          <p class="form-hint">Do you need a service, food station, buffet food, waiters, ushers, or a local bar
+            station?</p>
+          <div class="checkbox-grid">
+            <label class="check-item"><input type="checkbox" name="services" value="Full Event Service" /> Full Event
+              Service</label>
+            <label class="check-item"><input type="checkbox" name="services" value="Food Station" /> Food
+              Station</label>
+            <label class="check-item"><input type="checkbox" name="services" value="Buffet Food" /> Buffet Food</label>
+            <label class="check-item"><input type="checkbox" name="services" value="Waiters" /> Waiters</label>
+            <label class="check-item"><input type="checkbox" name="services" value="Ushers" /> Ushers</label>
+            <label class="check-item"><input type="checkbox" name="services" value="Local Bar Station" /> Local Bar
+              Station</label>
+            <label class="check-item"><input type="checkbox" name="services" value="Decoration &amp; Decor" />
+              Decoration &amp; Decor</label>
+            <label class="check-item"><input type="checkbox" name="services" value="Photography / Videography" />
+              Photography / Videography</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name <span class="req">*</span></label><input type="text" id="bfName"
+              name="from_name" placeholder="Your full name" required /></div>
+          <div class="form-group"><label>Phone Number <span class="req">*</span></label><input type="tel" id="bfPhone"
+              name="from_phone" placeholder="0XXXXXXXXX" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email Address <span class="req">*</span></label><input type="email"
+              id="bfEmail" name="from_email" placeholder="your@email.com" required /></div>
+          <div class="form-group"><label>Type of Event <span class="req">*</span></label>
+            <select id="bfType" name="event_type" required>
+              <option value="">Select type</option>
+              <option>Wedding</option>
+              <option>Corporate Event</option>
+              <option>Concert / Show</option>
+              <option>Birthday / Party</option>
+              <option>Funeral / Memorial</option>
+              <option>Baby Shower</option>
+              <option>Graduation</option>
+              <option>Product Launch</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Event Date <span class="req">*</span></label><input type="date" id="bfDate"
+              name="event_date" required /></div>
+          <div class="form-group"><label>Indoor or Outdoor <span class="req">*</span></label>
+            <select id="bfSetting" name="event_setting" required>
+              <option value="">Select setting</option>
+              <option>Indoor</option>
+              <option>Outdoor</option>
+              <option>Both Indoor &amp; Outdoor</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Event Venue / Location <span class="req">*</span></label><input type="text"
+            id="bfVenue" name="event_venue" placeholder="Venue name, area, or city" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Number of Guests <span class="req">*</span></label>
+            <select id="bfGuests" name="guest_count" required>
+              <option value="">Select range</option>
+              <option>Under 50</option>
+              <option>50 – 150</option>
+              <option>150 – 300</option>
+              <option>300 – 600</option>
+              <option>600 – 1000</option>
+              <option>1000+</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Number of Ushers / Waiters</label><input type="number" id="bfUshers"
+              name="ushers_count" placeholder="e.g. 5" min="0" /></div>
+        </div>
+        <div class="form-group"><label>Kindly share any inspirations with us</label>
+          <textarea id="bfNotes" name="inspirations" rows="4"
+            placeholder="Colour theme, mood board links, style references, special requests, budget range..."></textarea>
+        </div>
+        <p class="bf-closing-note">Looking forward to working with you soon. Thank you. 🙏</p>
+        <button type="submit" class="btn-primary full-width" id="bfSubmit">
+          <span id="bfBtnText">Confirm Booking Request <i class="fas fa-paper-plane"></i></span>
+          <div class="btn-spinner" id="bfSpinner" style="display:none;"></div>
+        </button>
+        <div class="form-success" id="bfSuccess" style="display:none;"><i class="fas fa-check-circle"></i> Booking
+          received! We'll reach out within 24 hours.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI CHATBOT -->
+  <div class="chatbot-fab" id="chatbotFab" title="Chat with Lovelace, our AI assistant">
+    <i class="fas fa-comment-dots" id="chatIcon"></i>
+    <i class="fas fa-times" id="chatClose" style="display:none;"></i>
+    <span class="chat-pulse"></span>
+  </div>
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chat-header">
+      <div class="chat-avatar">L</div>
+      <div class="chat-info"><strong>Lovelace</strong><span class="chat-status"><span class="status-dot"></span> Online
+          · AI Assistant</span></div>
+      <button class="chat-minimize" id="chatMinimize"><i class="fas fa-minus"></i></button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">👀 Browsing our gallery? 73 real events — every one delivered by Joezarah! Ready to
+          create yours?</div>
+        <div class="chat-quick-btns">
+          <button class="qbtn" data-msg="How do I book an event?">Book an Event</button>
+          <button class="qbtn" data-msg="What is the price?">Pricing</button>
+          <button class="qbtn" data-msg="Tell me about your services">Our Services</button>
+          <button class="qbtn" data-msg="How do I contact you?">Contact Info</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-wrap">
+      <input type="text" id="chatInput" placeholder="Type a message..." />
+      <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- FABs -->
+  <div class="fab-group" id="fabGroup">
+    <button class="fab-main" id="fabMain" title="Quick Actions"><i class="fas fa-plus" id="fabIcon"></i></button>
+    <div class="fab-items" id="fabItems">
+      <a href="tel:+233557117379" class="fab-item" title="Call Us"><i class="fas fa-phone"></i></a>
+      <a href="https://wa.me/233557117379" target="_blank" rel="noopener" class="fab-item" title="WhatsApp"><i
+          class="fab fa-whatsapp"></i></a>
+      <a href="#" class="fab-item" title="Book Event" id="fabBook"><i class="fas fa-calendar-plus"></i></a>
+      <a href="contact.html" class="fab-item" title="Contact Us"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+  <button class="back-to-top" id="backToTop" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    emailjs.init({ publicKey: 'KqH-0i9j1T1oN-r_E' });
+    window.EMAILJS_SERVICE_ID = 'service_bhcb8xr';
+    window.EMAILJS_BOOKING_TID = 'template_il18hqr';
+    window.EMAILJS_CONTACT_TID = 'template_5q49on4';
+  </script>
+  <script src="js/shared.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

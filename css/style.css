@@ -1523,3 +1523,357 @@ body.cursor-hover .cursor-outline { width: 56px; height: 56px; opacity: 1; backg
   text-align: center;
   gap: 8px;
 }
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 3 — THEME TOGGLE
+   DEFAULT: black & yellow (dark). LIGHT: white & yellow.
+═══════════════════════════════════════════════════════ */
+
+/* ── Light theme CSS variable overrides ── */
+:root[data-theme="light"] {
+  --black:        #fafafa;
+  --black-soft:   #f0ede8;
+  --black-card:   #ffffff;
+  --black-border: #ddd8cc;
+  --grey:         #777777;
+  --grey-light:   #333333;
+  --white:        #111111;
+  --shadow:       0 8px 32px rgba(0,0,0,0.12);
+}
+
+/* ── Smooth theme transition on key surfaces ── */
+body,
+#navbar,
+.service-card,
+.testimonial-card,
+.info-card,
+.contact-form-wrap,
+.modal-card,
+.mobile-drawer,
+.chatbot-window,
+.pillar,
+.about-floating-card,
+.gallery-item,
+footer,
+.footer-top,
+.tab-btn {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+/* ── Light theme body & text ── */
+[data-theme="light"] body  { background: var(--black); color: #111111; }
+
+/* ── Core text elements ── */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5,
+[data-theme="light"] h6                { color: #111111; }
+[data-theme="light"] p                 { color: #222222; }
+[data-theme="light"] .section-subtitle { color: #444444; }
+[data-theme="light"] .section-tag      { color: var(--yellow); }
+
+/* ── Page hero ── */
+[data-theme="light"] .page-hero        { background: #f0ede8; border-bottom-color: #ddd8cc; }
+[data-theme="light"] .page-hero h1     { color: #111111; }
+[data-theme="light"] .page-hero p      { color: #333333; }
+
+/* ── Service / value cards ── */
+[data-theme="light"] .service-card      { background: #ffffff; border-color: #e0ddd8; }
+[data-theme="light"] .service-card h3   { color: #111111; }
+[data-theme="light"] .service-card p    { color: #333333; }
+[data-theme="light"] .service-link      { color: #111111; }
+
+/* ── Testimonial cards ── */
+[data-theme="light"] .testimonial-card      { background: #ffffff; border-color: #e0ddd8; }
+[data-theme="light"] .testimonial-card p    { color: #222222; }
+[data-theme="light"] .tcard-author strong   { color: #111111; }
+[data-theme="light"] .tcard-author span     { color: #666666; }
+
+/* ── Pillars (about / service includes) ── */
+[data-theme="light"] .pillar            { background: #ffffff; border-color: #e0ddd8; }
+[data-theme="light"] .pillar strong     { color: #111111; }
+[data-theme="light"] .pillar span       { color: #333333; }
+
+/* ── Info cards (contact) ── */
+[data-theme="light"] .info-card         { background: #ffffff; border-color: #e0ddd8; }
+[data-theme="light"] .info-card strong  { color: #111111; }
+[data-theme="light"] .info-card span    { color: #333333; }
+[data-theme="light"] .info-card i       { color: var(--yellow); }
+
+/* ── About floating card ── */
+[data-theme="light"] .about-floating-card  { background: #ffffff; border-color: #e0ddd8; }
+[data-theme="light"] .about-floating-card strong { color: #111111; }
+[data-theme="light"] .about-floating-card span   { color: #555555; }
+
+/* ── Gallery items ── */
+[data-theme="light"] .gallery-item      { background: #f0ede8; }
+
+/* ── Footer ── */
+[data-theme="light"] .footer-top        { background: #1a1a1a; }
+[data-theme="light"] .footer-bottom     { background: #111111; }
+[data-theme="light"] .footer-logo       { color: var(--yellow); }
+[data-theme="light"] .footer-brand p    { color: #aaaaaa; }
+[data-theme="light"] .footer-col h4     { color: #ffffff; }
+[data-theme="light"] .footer-col ul li  { color: #aaaaaa; }
+[data-theme="light"] .footer-col ul li a { color: #aaaaaa; }
+[data-theme="light"] .footer-col ul li a:hover { color: var(--yellow); }
+[data-theme="light"] .footer-bottom p   { color: #888888; }
+[data-theme="light"] .footer-credit     { color: #888888; }
+
+/* ── Ticker ── */
+[data-theme="light"] .ticker-wrap  { background: var(--yellow); }
+[data-theme="light"] .ticker-item  { color: #111111; }
+
+/* ── Tab buttons ── */
+[data-theme="light"] .tab-btn      { background: #f0ede8; border-color: #ddd8cc; color: #444444; }
+[data-theme="light"] .tab-btn.active { background: var(--yellow); color: #111111; border-color: var(--yellow); }
+
+/* ── Booking modal ── */
+[data-theme="light"] .modal-card      { background: #ffffff; }
+[data-theme="light"] .modal-header    { background: #1a1a1a; }
+[data-theme="light"] .modal-card h2,
+[data-theme="light"] .modal-logo      { color: #ffffff; }
+[data-theme="light"] .modal-card form  { background: #ffffff; }
+[data-theme="light"] .form-group label { color: #111111; }
+[data-theme="light"] .form-hint        { color: #555555; }
+[data-theme="light"] .bf-section-label { color: #333333; }
+[data-theme="light"] .bf-closing-note  { color: #555555; }
+[data-theme="light"] .req              { color: var(--yellow); }
+
+/* ── Light theme navbar ── */
+[data-theme="light"] #navbar:not(.scrolled) {
+  background: rgba(250,250,250,0.88);
+  backdrop-filter: blur(12px);
+}
+[data-theme="light"] #navbar.scrolled {
+  background: rgba(250,250,250,0.97);
+  border-bottom-color: var(--black-border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+[data-theme="light"] .nav-link          { color: var(--grey); }
+[data-theme="light"] .nav-link:hover,
+[data-theme="light"] .nav-link.active   { color: var(--yellow); }
+
+/* ── Light theme hero overlay ── */
+[data-theme="light"] .hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(250,250,250,0.15) 0%,
+    rgba(250,250,250,0.55) 55%,
+    rgba(250,250,250,0.95) 100%
+  );
+}
+[data-theme="light"] .hero-title  { color: #111; }
+[data-theme="light"] .hero-stats  {
+  background: rgba(0,0,0,0.05);
+  border-color: rgba(0,0,0,0.1);
+}
+
+/* ── Light theme chatbot ── */
+[data-theme="light"] .chat-msg.bot .msg-bubble {
+  background: #eeeeee;
+  border-color: #cccccc;
+  color: #111111;
+}
+[data-theme="light"] .qbtn         { background: #f0f0f0; border-color: #cccccc; color: #555; }
+[data-theme="light"] .qbtn:hover   { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+[data-theme="light"] #chatInput    { background: #f5f5f5; border-color: #ddd; color: #111; }
+[data-theme="light"] .chat-input-wrap { background: #f5f5f5; }
+
+/* ── Light theme forms ── */
+[data-theme="light"] .form-group input,
+[data-theme="light"] .form-group textarea,
+[data-theme="light"] .form-group select {
+  background: #f5f5f5;
+  border-color: #ddd;
+  color: #111;
+}
+[data-theme="light"] .check-item {
+  background: #f5f5f5;
+  border-color: #ddd;
+  color: #333;
+}
+
+/* ── Light theme preloader ── */
+[data-theme="light"] #preloader   { background: #fafafa; }
+[data-theme="light"] .preloader-bar { background: #e0e0e0; }
+
+/* ── Light theme drawer ── */
+[data-theme="light"] .mobile-drawer { background: #ffffff; border-left-color: #ddd; }
+[data-theme="light"] .drawer-link   { color: #444; border-bottom-color: #eee; }
+[data-theme="light"] .drawer-link:hover { color: var(--yellow); }
+
+/* ── Light theme back-to-top ── */
+[data-theme="light"] .back-to-top { background: var(--yellow); color: var(--black); }
+[data-theme="light"] .fab-main    { background: #fff; border-color: var(--yellow); color: var(--yellow); }
+[data-theme="light"] .fab-item    { background: #fff; border-color: #ddd; color: #333; }
+
+/* ── Theme Toggle Button ── */
+.theme-toggle {
+  background: transparent;
+  border: 1.5px solid rgba(255,214,0,0.45);
+  color: var(--yellow);
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  cursor: none;
+  transition: var(--transition);
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+.theme-toggle:hover {
+  background: var(--yellow-glow);
+  border-color: var(--yellow);
+  transform: rotate(22deg);
+}
+[data-theme="light"] .theme-toggle {
+  border-color: rgba(0,0,0,0.18);
+  color: #555;
+}
+[data-theme="light"] .theme-toggle:hover {
+  background: var(--yellow-glow);
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 1 — INNER PAGE HERO BANNER
+   Used on about.html, service.html, gallery.html,
+   contact.html, and booking.html
+═══════════════════════════════════════════════════════ */
+.page-hero {
+  background: var(--black-soft);
+  padding: 148px 24px 90px;
+  text-align: center;
+  border-bottom: 1px solid var(--black-border);
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,214,0,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+.page-hero-tag {
+  display: inline-block;
+  background: var(--yellow-glow);
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  letter-spacing: 4px;
+  line-height: 1.08;
+  margin-bottom: 16px;
+  position: relative; z-index: 1;
+}
+.page-hero h1 em {
+  color: var(--yellow);
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+.page-hero p {
+  color: var(--grey-light);
+  font-size: 1.05rem;
+  max-width: 580px;
+  margin: 0 auto 32px;
+  line-height: 1.8;
+  position: relative; z-index: 1;
+}
+.page-hero-actions {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+
+/* Gallery preview CTA on home page */
+.gallery-cta-wrap {
+  text-align: center;
+  margin-top: 48px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 5 — HERO VIDEO BRIGHTNESS FIX
+   Increased opacity: 0.35 → 0.5 for better visibility
+   while keeping the overlay for text readability.
+═══════════════════════════════════════════════════════ */
+.hero-video-bg video {
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 5 — CHATBOT / FAB SPACING & Z-INDEX FIX
+   chatbot-fab sits clearly above fab-group.
+═══════════════════════════════════════════════════════ */
+.chatbot-fab  { bottom: 110px; z-index: 8500; }
+.chatbot-window { bottom: 182px; }
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 4 — MOBILE RESPONSIVENESS FIXES
+═══════════════════════════════════════════════════════ */
+
+/* Global overflow guard */
+html, body { overflow-x: hidden; max-width: 100%; }
+
+/* Ticker guard */
+.ticker-wrap  { overflow: hidden; max-width: 100vw; }
+.ticker-track { min-width: max-content; }
+
+/* Nav container alignment with theme toggle */
+.nav-container { gap: 4px; }
+
+/* Booking modal full-width on narrow screens */
+@media (max-width: 480px) {
+  .modal-card  { margin: 8px; max-width: calc(100vw - 16px); }
+  .modal-header { padding: 24px 16px; }
+  .modal-card form { padding: 20px 16px; }
+  .checkbox-grid { grid-template-columns: 1fr; }
+}
+
+/* Mid breakpoint (768px) */
+@media (max-width: 768px) {
+  .page-hero { padding: 130px 20px 72px; }
+  .section-padding { padding: 72px 0; }
+  .contact-form-wrap { padding: 28px 20px; }
+}
+
+/* Extra-small (≤ 400px) */
+@media (max-width: 400px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-item:nth-child(5n+1) { grid-column: span 1; }
+  .gallery-item:nth-child(7n+3) { grid-row:    span 1; }
+  .hero-stats { flex-direction: column; gap: 12px; padding: 16px 12px; }
+  .stat-divider { width: 48px; height: 1px; }
+  .stat-item { padding: 0 12px; }
+  .tab-btn { padding: 8px 16px; font-size: 0.8rem; }
+  .page-hero h1 { font-size: clamp(2rem, 10vw, 3rem); letter-spacing: 2px; }
+}
+
+/* Theme toggle sizing on mobile */
+@media (max-width: 640px) {
+  .theme-toggle { width: 34px; height: 34px; font-size: 0.88rem; margin-right: 2px; }
+}
+
+/* About section mobile guard */
+@media (max-width: 640px) {
+  .about-img-secondary { display: none; }
+  .about-img-badge { left: 8px; bottom: 8px; }
+  .about-floating-card { right: 8px; bottom: -14px; font-size: 0.78rem; padding: 12px 14px; }
+  .hero-stats { gap: 4px; padding: 16px 10px; }
+}
+

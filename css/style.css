@@ -175,19 +175,26 @@ body.cursor-hover .cursor-outline { width: 56px; height: 56px; opacity: 1; backg
 }
 
 .preloader-bar {
-  width: 240px; height: 3px;
-  background: var(--black-border);
-  border-radius: 3px;
-  margin: 24px auto 16px;
+  width: min(280px, 80vw); height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  margin: 32px auto 20px;
   overflow: hidden;
+  position: relative;
 }
 .preloader-fill {
   height: 100%;
   background: var(--yellow);
-  border-radius: 3px;
-  animation: fillBar 2.2s ease-in-out forwards;
+  border-radius: 10px;
+  width: 0;
+  animation: fillBar 4.5s cubic-bezier(0.1, 0, 0.3, 1) forwards;
 }
-@keyframes fillBar { from { width: 0; } to { width: 100%; } }
+@keyframes fillBar { 
+  0% { width: 0; }
+  30% { width: 20%; }
+  60% { width: 70%; }
+  100% { width: 100%; } 
+}
 
 .preloader-text {
   color: var(--grey);
@@ -1561,7 +1568,7 @@ footer,
 }
 
 /* ── Light theme body & text ── */
-[data-theme="light"] body  { background: var(--black); color: #111111; }
+[data-theme="light"] body  { background: #ffffff; color: #111111; }
 
 /* ── Core text elements ── */
 [data-theme="light"] h1,
@@ -1652,9 +1659,9 @@ footer,
   border-bottom-color: var(--black-border);
   box-shadow: 0 4px 20px rgba(0,0,0,0.08);
 }
-[data-theme="light"] .nav-link          { color: var(--grey); }
+[data-theme="light"] .nav-link          { color: #333333; }
 [data-theme="light"] .nav-link:hover,
-[data-theme="light"] .nav-link.active   { color: var(--yellow); }
+[data-theme="light"] .nav-link.active   { color: #cca300; }
 
 /* ── Light theme hero overlay ── */
 [data-theme="light"] .hero-overlay {
@@ -1908,3 +1915,88 @@ html, body { overflow-x: hidden; max-width: 100%; }
   .hero-stats { gap: 4px; padding: 16px 10px; }
 }
 
+/* ═══════════════════════════════════════════════════════
+   LIGHT MODE — YELLOW-ON-DARK TEXT CORRECTIONS
+   In light mode --black remaps to #fafafa (near-white).
+   Any element with color:var(--black) on a yellow bg
+   needs an explicit #000000 override for legibility.
+═══════════════════════════════════════════════════════ */
+
+/* ── Buttons & CTAs ── */
+[data-theme="light"] .btn-primary               { color: #000000; }
+[data-theme="light"] .btn-primary:hover         { color: var(--yellow); }
+[data-theme="light"] .btn-ghost                 { color: #222222; border-color: rgba(0,0,0,0.25); }
+[data-theme="light"] .btn-ghost:hover           { color: #cca300; border-color: #cca300; }
+[data-theme="light"] .nav-cta                   { color: #000000; background: var(--yellow); }
+[data-theme="light"] .nav-cta:hover             { color: #000000; background: var(--yellow-dark); }
+[data-theme="light"] .drawer-cta                { color: #000000; }
+
+/* ── Section / page hero tag ── */
+[data-theme="light"] .section-tag               { background: rgba(204,163,0,0.12); border-color: #cca300; color: #996f00; }
+[data-theme="light"] .page-hero-tag             { background: rgba(204,163,0,0.12); border-color: #cca300; color: #996f00; }
+
+/* ── About image badge ── */
+[data-theme="light"] .about-img-badge           { color: #000000; }
+[data-theme="light"] .badge-year,
+[data-theme="light"] .badge-num                 { color: #000000; }
+
+/* ── Testimonial & chat avatars ── */
+[data-theme="light"] .tcard-avatar              { color: #000000; }
+[data-theme="light"] .chat-avatar               { background: #111111; color: var(--yellow); }
+
+/* ── Service icon (yellow bg) ── */
+[data-theme="light"] .service-icon              { color: #000000; }
+
+/* ── Hero badge ── */
+[data-theme="light"] .badge-dot                 { background: #cca300; }
+[data-theme="light"] .hero-badge                { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.2); color: #555555; }
+
+/* ── Hero scroll indicator ── */
+[data-theme="light"] .hero-scroll-indicator     { color: #777777; }
+[data-theme="light"] .scroll-line               { background: linear-gradient(to bottom, #cca300, transparent); }
+
+/* ── Hero subtitle & stats ── */
+[data-theme="light"] .hero-subtitle             { color: #333333; }
+[data-theme="light"] .stat-label                { color: #555555; }
+[data-theme="light"] .stat-num                  { color: #cca300; }
+[data-theme="light"] .stat-item > span:nth-child(2) { color: #cca300; }
+[data-theme="light"] .stat-divider              { background: rgba(0,0,0,0.15); }
+
+/* ── Tab active ── */
+[data-theme="light"] .tab-btn.active            { color: #000000; }
+
+/* ── CTA band ── */
+[data-theme="light"] .cta-band .btn-primary     { background: #111111; color: var(--yellow); border-color: #111111; }
+[data-theme="light"] .cta-band .btn-primary:hover { background: transparent; color: #111111; }
+
+/* ── Ticker ── */
+[data-theme="light"] .ticker-track span         { color: #000000; }
+
+/* ── Back to top / FAB ── */
+[data-theme="light"] .back-to-top               { color: #000000; }
+[data-theme="light"] .fab-main:hover,
+[data-theme="light"] .fab-main.active           { color: #000000; }
+[data-theme="light"] #chatSend                  { color: #000000; }
+
+/* ── Gallery placeholder ── */
+[data-theme="light"] .gallery-placeholder       { background: #f0ede8; color: #777777; }
+
+/* ── Contact form wrapper ── */
+[data-theme="light"] .contact-form-wrap         { background: #ffffff; border-color: #e0ddd8; }
+
+/* ── Chatbot window ── */
+[data-theme="light"] .chatbot-window            { background: #ffffff; border-color: #dddddd; }
+[data-theme="light"] .chat-msg.bot .msg-bubble  { background: #f5f5f5; border-color: #dddddd; color: #111111; }
+[data-theme="light"] .chat-input-wrap           { background: #eeeeee; border-top-color: #dddddd; }
+
+/* ── About text ── */
+[data-theme="light"] .about-text                { color: #333333; }
+
+/* ── Lightbox counter ── */
+[data-theme="light"] .lightbox-counter          { color: #dddddd; }
+
+/* ── bf-section-label ── */
+[data-theme="light"] .bf-section-label          { color: #333333; background: rgba(204,163,0,0.07); }
+
+/* ── bf-closing-note ── */
+[data-theme="light"] .bf-closing-note           { color: #555555; border-top-color: #e0ddd8; }

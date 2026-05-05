@@ -21,17 +21,17 @@
 <body>
 
   <!-- PRELOADER -->
-  <!-- <div id="preloader">
+  <div id="preloader">
     <div class="preloader-inner">
       <div class="preloader-logo">JOEZARAH AGENCY</div>
       <div class="preloader-bar"><div class="preloader-fill"></div></div>
-      <div class="preloader-text">Crafting Unforgettable Moments...</div>
+      <div class="preloader-text">Joezarah Agency Loading...</div>
     </div>
-  </div> -->
+  </div>
 
   <!-- CURSOR -->
   <div class="cursor-dot"></div>
-  <div class="cursor-ring"></div>
+  <div class="cursor-outline"></div>
 
   <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
   <nav id="navbar">
@@ -51,6 +51,7 @@
       <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
     <div class="mobile-drawer" id="mobileDrawer">
+      <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
       <div class="drawer-logo">✦ JOEZARAH AGENCY</div>
       <ul class="drawer-links">
         <li><a href="index.html" class="drawer-link">HOME</a></li>
@@ -437,7 +438,11 @@
   </div>
 
   <!-- ═══════════════════════════ AI CHATBOT ═══════════════════════════ -->
-  <button class="chatbot-fab" id="chatbotFab" title="Chat with Lovelace"><i class="fas fa-comments"></i></button>
+  <div class="chatbot-fab" id="chatbotFab" title="Chat with Lovelace, our AI assistant">
+    <i class="fas fa-comment-dots" id="chatIcon"></i>
+    <i class="fas fa-times" id="chatClose" style="display:none;"></i>
+    <span class="chat-pulse"></span>
+  </div>
   <div class="chatbot-window" id="chatbotWindow">
     <div class="chat-header">
       <div class="chat-avatar">L</div>

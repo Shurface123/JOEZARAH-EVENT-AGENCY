@@ -46,18 +46,31 @@ function showToast(message, type = 'success') {
   }, 4000);
 }
 
-/* ══════════════════════════════════════
+/* ═══════════════════════════════════════════════════════
    1. PRELOADER
 ══════════════════════════════════════ */
 function initPreloader() {
   const preloader = document.getElementById('preloader');
   if (!preloader) return;
+
+  let isDismissed = false;
+
+  const dismiss = () => {
+    if (isDismissed) return;
+    isDismissed = true;
+    preloader.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+  };
+
+  // Safety net: Max 5 seconds
+  const safetyTimeout = setTimeout(dismiss, 5000);
+
+  // Normal flow: Wait for load, but with a snappier delay
   window.addEventListener('load', () => {
-    setTimeout(() => {
-      preloader.classList.add('hidden');
-      document.body.style.overflow = 'auto';
-    }, 2400);
+    clearTimeout(safetyTimeout);
+    setTimeout(dismiss, 800); // Snappier feel
   });
+
   document.body.style.overflow = 'hidden';
 }
 
@@ -403,7 +416,7 @@ function initChatbot() {
     book:           "📅 Let's get you booked! Click **'Book Now'** anywhere on the site, or simply type **'open booking'** right here and I'll jump straight to the form!",
     price:          "💰 Our pricing is flexible based on event type, guest count, and the specific services you need. We accommodate from intimate gatherings to grand-scale events. Type **'open booking'** to get a free consultation and quote!",
     contact:        "📞 Here's how to reach us directly:\n\n📍 **Location:** Accra, Tema — Ghana\n📱 **Phone:** 0557117379 / 0530518473\n💬 **WhatsApp:** 0557117379\n📧 **Email:** Joezarahevent@gmail.com\n\nOr click the **Contact** page in our menu!",
-    gallery:        "📸 See the proof for yourself! We have 73 pieces of evidence. Go to our **Gallery** page or just say **'see gallery'** and I'll take you there.",
+    gallery:        "📸 See the proof for yourself! We have 77 pieces of evidence. Go to our **Gallery** page or just say **'see gallery'** and I'll take you there.",
     about:          "✨ **Joezarah Event Agency** is a premium event company based in Accra & Tema, Ghana. Since 2012, we've delivered 500+ legendary events with a 98% client satisfaction rate. We don't just plan events; we create masterpieces.",
     testimonials:   "⭐⭐⭐⭐⭐ Our clients are our biggest fans! 85% of our clients come back to us for their next event. Head over to our **Reviews** page to read exactly what they say.",
     hours:          "🕐 We operate **Monday through Sunday, all day**. Events never sleep, and neither do we! Reach out at any time on **0557117379**.",
